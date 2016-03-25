@@ -1,5 +1,5 @@
 
-git A collection of katas with Jasmine BDD.
+A collection of katas with Jasmine BDD.
 
 --------------------------
 
