@@ -6,109 +6,101 @@ It does not depend on any other JavaScript frameworks. It does not require a DOM
 > [Jasmine 2.0][Jasmine 2.0]
 
 
+There are two ways to execute tests.
 
-jasmine-jquery
+Output on HTML
 --------------
 
-jasmine-jquery provides two extensions for Jasmine JavaScript Testing Framework:
-
-* a set of custom matchers for jQuery framework
-* an API for handling HTML, CSS, and JSON fixtures in your specs
-
-There are problems with the Cross domain policy under Chrome (and other browsers), to solve it you can run the script using a web server.
-
-My solution is to use a small web server for Node.js. Install [Node.js][Node.js] and then execute:
-
-```sh
-node webserver.js
-```
-
-Now you can run your tests connecting to [http://127.0.0.1:8000/](http://127.0.0.1:8000/)
-
-> [jasmine-jquery][jasmine-jquery]
-
-
-
-output: Console vs HTML
------------------------
-
-By default Jasmine prints the output on the browser using the `SpecRunner.html`.
-
-If you want to use the console you can install a [Grunt][Grunt] plugin called "[grunt-contrib-jasmine][grunt-contrib-jasmine]".
-
-Basically you need to install [Node.js][Node.js] and then create a new file `Gruntfile.js` like this:
-
-```js
-module.exports = function(grunt)
-{ 
-  grunt.initConfig(
-  {
-    jasmine : {
-      src : [
-        'src/*.js'
-      ],
-      options : {
-        helpers : [
-          'spec/*Helper.js'
-        ],
-        specs : [
-          'spec/*Spec.js'
-        ]
-      }
-    }  
-  });
-  
-  grunt.loadNpmTasks('grunt-contrib-jasmine');
-  grunt.registerTask('test', [ 'jasmine' ]);
-};
-```
-
-install the plugin and all dependencies:
+Install [Node.js][Node.js] and then execute:
 
 ```sh
 npm install -g grunt-cli
-npm install grunt-contrib-jasmine
+npm install
+npm start
 ```
 
-execute tests via console:
+Alternatively you can use [Yarn](https://yarnpkg.com/lang/en/).
 
 ```sh
-grunt test
+yarn global add grunt-cli
+yarn install
+yarn start
 ```
 
+Open you favorite browser and link to [http://127.0.0.1:8000/](http://127.0.0.1:8080/).
 
+Output on Console
+-----------------
 
-Continuous Integration with drone.io
-------------------------------------
+Grunt and Grunt plugins are installed and managed via npm, the [Node.js][Node.js] package manager.
 
-[drone.io][drone.io] is a continuous integration for GitHub and Bitbucket that monitors your code for bugs.
+In order to get started, you'll want to install Grunt's command line interface (CLI) globally.
 
-In order to use drone.io with your Javascript projects you need to have an output on console instead of the html.
-
-1. create a `New Project`.
-1. select a Repository.
-1. select `Node.js` as language.
-1. copy&paste the `Build Script`:
+You may need to use sudo (for OSX, \*nix, BSD etc) or run your command shell as Administrator (for Windows) to do this.
 
 ```sh
 npm install -g grunt-cli
-npm install grunt-contrib-jasmine
-grunt test
+npm install
+npm test
 ```
+
+Alternatively you can use [Yarn](Yarn).
+
+```sh
+yarn global add grunt-cli
+yarn install
+yarn test
+```
+
+
+Continuous Integration with travis-ci.org
+-----------------------------------------
+
+[Travis CI][Travis CI] is a hosted, distributed continuous integration service used to build and test software projects hosted at GitHub.
+
+In order to use Travis CI with your JavaScript projects you must use output on console instead of the html.
+
+* Click on `+` sign to add new repository.
+* Login with your Github credentials.
+* Select the repository.
+* Update your `package.json` adding:
+
+```json
+"scripts": {
+  "test": "grunt test"
+},
+```
+
+* Add a `.travis.yml` file to your repository to tell Travis CI what to build:
+
+```yaml
+language: node_js
+node_js:
+  - "6"
+before_script:
+  - npm install -g grunt-cli
+
+```
+
+* *note*: `npm install` and `npm test` are automatically executed by Travis CI.
+* Commit and push your changes.
 
 That's it!
 
-Click on `Build Now` button and ... ... [![Build Status](https://drone.io/github.com/mmontalbano/kata-jasmine/status.png)](https://drone.io/github.com/mmontalbano/kata-jasmine/latest)
 
-
-
+[Test driven_development]: http://en.wikipedia.org/wiki/Test-driven_development
 
 [Jasmine 2.0]: http://jasmine.github.io/2.0/introduction.html
 
-[jasmine-jquery]: https://github.com/velesin/jasmine-jquery
+[Dave Thomas]: http://en.wikipedia.org/wiki/Dave_Thomas_(programmer)
+[The Pragmatic Programmer]: http://en.wikipedia.org/wiki/The_Pragmatic_Programmer
+[21 different katas]: http://codekata.com/
+[Kata_(programming)]: http://en.wikipedia.org/wiki/Kata_(programming)
 
-[grunt-contrib-jasmine]: https://www.npmjs.org/package/grunt-contrib-jasmine
-[Grunt]: http://gruntjs.com
 [Node.js]: http://nodejs.org
 
-[drone.io]: https://drone.io
+[Yarn]: https://yarnpkg.com/lang/en/
+
+[Travis CI]: https://travis-ci.org/
+
+[Check out the wiki]: https://github.com/marcomontalbano/kata.js/wiki
